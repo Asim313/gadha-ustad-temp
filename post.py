@@ -122,11 +122,11 @@ def test():
         try: print(f"THEEK   {name}: {f()}", flush=True)
         except Exception as e: ok = False; print(f"GHALAT  {name}: {type(e).__name__} {e}", flush=True)
     def post_auth():
-        """Number 0 ki koi cheez nahi hoti, is liye kuch post nahi ho sakta. Sirf yeh dekhna hai ke Instagram chabi pehchanta hai."""
-        try: post(f"{IG}/media_publish", creation_id="0")
+        """Adhoori request (video ke baghair): kuch ban ya post nahi sakta. Jawab se pata chalta hai ke chabi aur request dono Instagram tak sahi pohanchi."""
+        try: post(f"{IG}/media", media_type="REELS")
         except Masla as e:
-            if e.unsure or "code 190/" in str(e) or "code 104/" in str(e) or "code 2500/" in str(e) or "code None/" in str(e): raise
-            return f"Instagram ne chabi pehchani aur ghalat number mana kiya {str(e)[:120]}"
+            if "video_url is required" in str(e): return "chabi aur request dono sahi pohanchi"
+            raise
         raise Masla("jawab samajh nahi aaya")
     N = {}
     step("waqt", lambda: f"{now():%Y-%m-%d %H:%M} Pakistan, Python {sys.version.split()[0]}")
