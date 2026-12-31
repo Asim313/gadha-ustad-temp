@@ -88,6 +88,7 @@ def run():
     if not x:
         for m in account():
             if mark(m.get("caption")) in note["purani"] and dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z") >= slot - 16 * M: return f"is bari ki reel Mac laga chuka hai {m.get('permalink')}"
+        if note["reels"] and slot < min(map(when, note["reels"])): return f"is bari mein koi reel nahi, agli {min(map(when, note['reels'])):%d %B %H:%M}"
     while not x:                                      # Mac abhi abhi on hua ho to thora intezar
         if T or now() > slot + 3 * M: raise Masla("is bari ki reel tayyar nahi thi. Mac 10 minute on karein, reel agli bari par jaye gi")
         nap(40); note = http("GET", NOTE); x = pick(note)
